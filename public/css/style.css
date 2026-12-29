@@ -1038,7 +1038,11 @@ kbd {
 }
 
 .dashboard-lookup input[type="search"] { min-width: 0; width: 100%; }
-.dashboard-visit-link { text-underline-offset: 3px; }
+/* Record links need a persistent visual cue, not just the theme accent. */
+.dashboard-visit-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 #recent-table { min-width: 40rem; table-layout: auto; }
 #recent-table :is(.num, .badge, .balance-tag, .dashboard-visit-link) { white-space: nowrap; }
 #recent-table th:nth-child(2) { min-width: 12rem; }
@@ -2463,13 +2467,13 @@ tbody tr:last-child td { border-bottom: none; }
 .patient-history-link {
   color: var(--ui-accent);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
   transition: color 0.12s ease;
 }
 .patient-history-link:hover {
   color: var(--ui-accent-hover);
-  text-decoration: underline;
 }
 
 /* ---------- Keyboard navigation and overflow ---------- */
